@@ -1,0 +1,26 @@
+name: Research repository smoke checks
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'PIRL/**'
+      - 'PIRL_excavator/**'
+      - 'PIRL_excavator_ps/**'
+      - 'tests/**'
+      - 'scripts/**'
+      - 'AGENTS.md'
+      - 'docs/RESEARCH_AGENT_CLOUD.md'
+      - '.github/workflows/research-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Syntax-only validation (no training)
+        run: python -m compileall -q PIRL PIRL_excavator PIRL_excavator_ps
